@@ -1,0 +1,314 @@
+// OpportunityHub database schema.
+// Every model below exists in the database, but only User, StudentProfile,
+// Skill, OpportunitySkill, Opportunity and OpportunitySource are read/written
+// by the code in this starter. The rest are ready for you to build on.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------- Enums
+
+enum Role {
+  STUDENT
+  CONTRIBUTOR
+  EMPLOYER
+  ADMIN
+}
+
+enum OpportunityType {
+  INTERNSHIP
+  JOB
+  HACKATHON
+  COMPETITION
+  RESEARCH
+}
+
+enum OpportunityStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum SubmissionStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum ApplicationStatus {
+  PLANNED
+  APPLIED
+  INTERVIEWING
+  OFFERED
+  REJECTED
+  WITHDRAWN
+}
+
+enum ReportStatus {
+  OPEN
+  RESOLVED
+  DISMISSED
+}
+
+enum NotificationType {
+  DEADLINE_REMINDER
+  SUBMISSION_REVIEWED
+  APPLICATION_RECEIVED
+  APPLICATION_UPDATED
+  SYSTEM
+}
+
+// Status of an application made through OpportunityHub itself (set by the employer).
+enum JobApplicationStatus {
+  SUBMITTED
+  UNDER_REVIEW
+  SHORTLISTED
+  HIRED
+  REJECTED
+}
+
+// ---------------------------------------------------------------- Users
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         Role     @default(STUDENT)
+  companyName  String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // One-to-one: a user has at most one student profile.
+  profile StudentProfile?
+
+  // Many-to-many with Skill through the UserSkill join table.
+  skills UserSkill[]
+
+  createdOpportunities Opportunity[]      @relation("OpportunityCreator")
+  submissions          Submission[]       @relation("SubmittedBy")
+  reviewedSubmissions  Submission[]       @relation("ReviewedBy")
+  savedOpportunities   SavedOpportunity[]
+  applications         Application[]
+  notifications        Notification[]
+  reports              Report[]
+  jobApplications      JobApplication[]
+}
+
+model StudentProfile {
+  id             Int      @id @default(autoincrement())
+  // @unique on the foreign key is what makes this one-to-one.
+  userId         Int      @unique
+  college        String?
+  branch         String?
+  graduationYear Int?
+  bio            String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ---------------------------------------------------------------- Skills
+
+model Skill {
+  id   Int    @id @default(autoincrement())
+  name String @unique
+
+  users         UserSkill[]
+  opportunities OpportunitySkill[]
+}
+
+// Join table: composite primary key means the same pair cannot exist twice.
+model UserSkill {
+  userId  Int
+  skillId Int
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  skill Skill @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@id([userId, skillId])
+  @@index([skillId])
+}
+
+// ---------------------------------------------------------------- Opportunities
+
+model Opportunity {
+  id           Int               @id @default(autoincrement())
+  title        String
+  organization String
+  description  String
+  type         OpportunityType
+  location     String?
+  isRemote     Boolean           @default(false)
+  applyUrl     String?
+  salary       String?
+  // true for jobs posted by an employer: students apply through OpportunityHub itself.
+  acceptsApplications Boolean @default(false)
+  deadline     DateTime?
+  status       OpportunityStatus @default(DRAFT)
+  publishedAt  DateTime?
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  // Who created it. Optional so that future automated imports (no human) can still insert rows.
+  createdById Int?
+  createdBy   User? @relation("OpportunityCreator", fields: [createdById], references: [id], onDelete: SetNull)
+
+  skills       OpportunitySkill[]
+  sources      OpportunitySource[]
+  saves        SavedOpportunity[]
+  applications Application[]
+  reports      Report[]
+  // The submission (if any) that produced this opportunity after approval.
+  submissions  Submission[]
+  jobApplications JobApplication[]
+
+  @@index([status, createdAt])
+  @@index([type])
+  @@index([deadline])
+}
+
+model OpportunitySkill {
+  opportunityId Int
+  skillId       Int
+
+  opportunity Opportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  skill       Skill       @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@id([opportunityId, skillId])
+  @@index([skillId])
+}
+
+// One opportunity can be found on several sites; each is a row here.
+model OpportunitySource {
+  id            Int         @id @default(autoincrement())
+  opportunityId Int
+  name          String
+  url           String
+  createdAt     DateTime    @default(now())
+  opportunity   Opportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+
+  @@unique([opportunityId, url])
+}
+
+// ---------------------------------------------------------------- Submissions
+
+// A user-proposed opportunity. It lives in its own table so it can be
+// reviewed (PENDING -> APPROVED/REJECTED) without touching published data.
+// On approval you would create an Opportunity and fill `opportunityId`.
+model Submission {
+  id           Int              @id @default(autoincrement())
+  title        String
+  organization String
+  description  String
+  type         OpportunityType
+  applyUrl     String?
+  sourceUrl    String?
+  deadline     DateTime?
+  status       SubmissionStatus @default(PENDING)
+  reviewNote   String?
+  reviewedAt   DateTime?
+  createdAt    DateTime         @default(now())
+
+  submittedById Int
+  submittedBy   User  @relation("SubmittedBy", fields: [submittedById], references: [id], onDelete: Cascade)
+  reviewedById  Int?
+  reviewedBy    User? @relation("ReviewedBy", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  opportunityId Int?
+  opportunity   Opportunity? @relation(fields: [opportunityId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([submittedById])
+}
+
+// ---------------------------------------------------------------- Student tracking
+
+model SavedOpportunity {
+  userId        Int
+  opportunityId Int
+  savedAt       DateTime @default(now())
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  opportunity Opportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+
+  @@id([userId, opportunityId])
+  @@index([opportunityId])
+}
+
+model Application {
+  id            Int               @id @default(autoincrement())
+  userId        Int
+  opportunityId Int
+  status        ApplicationStatus @default(PLANNED)
+  appliedAt     DateTime?
+  notes         String?
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  opportunity Opportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+
+  // Database-level guarantee: one application per student per opportunity.
+  @@unique([userId, opportunityId])
+  @@index([opportunityId])
+}
+
+// ---------------------------------------------------------------- Notifications and reports
+
+model Notification {
+  id        Int              @id @default(autoincrement())
+  userId    Int
+  type      NotificationType
+  message   String
+  isRead    Boolean          @default(false)
+  createdAt DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead])
+}
+
+model Report {
+  id            Int          @id @default(autoincrement())
+  opportunityId Int
+  reporterId    Int
+  reason        String
+  details       String?
+  status        ReportStatus @default(OPEN)
+  createdAt     DateTime     @default(now())
+
+  opportunity Opportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  reporter    User        @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+  @@index([opportunityId])
+}
+
+
+// An application submitted through OpportunityHub to an employer's listing.
+// Different from `Application`, which is a student's private tracker entry.
+model JobApplication {
+  id            Int                  @id @default(autoincrement())
+  opportunityId Int
+  applicantId   Int
+  coverNote     String
+  resumeUrl     String?
+  status        JobApplicationStatus @default(SUBMITTED)
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+
+  opportunity Opportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  applicant   User        @relation(fields: [applicantId], references: [id], onDelete: Cascade)
+
+  @@unique([opportunityId, applicantId])
+  @@index([applicantId])
+  @@index([opportunityId, status])
+}
