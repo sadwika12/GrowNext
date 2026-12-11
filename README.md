@@ -1,5 +1,4 @@
-# GrowNext 🌱
-
+# GrowNext
 **GrowNext — Discover Opportunities. Grow Your Future.**
 
 GrowNext is a platform built to help college students discover and explore career opportunities in one place. It brings internships, jobs, hackathons, coding competitions, and research opportunities together, making it easier for students to find opportunities that match their interests and skills.
