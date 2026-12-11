@@ -80,9 +80,9 @@ export const REPORT_REASONS = {
   OTHER: "Something else",
 };
 
-export const ROLE_LABELS = { STUDENT: "Student", CONTRIBUTOR: "Contributor", EMPLOYER: "Employer", ADMIN: "Admin" };
+export const ROLE_LABELS = { STUDENT: "Student", EMPLOYER: "Employer", ADMIN: "Admin" };
 
-// Applications made through OpportunityHub itself; the employer moves them along.
+// Applications made through GrowNext itself; the employer moves them along.
 export const JOB_APPLICATION_STEPS = ["SUBMITTED", "UNDER_REVIEW", "SHORTLISTED", "HIRED"];
 export const JOB_APPLICATION_META = {
   SUBMITTED: { label: "Applied", badge: "bg-sky-50 text-sky-800 ring-sky-200" },

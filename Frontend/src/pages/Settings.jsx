@@ -28,7 +28,7 @@ export default function Settings() {
     <div className="mx-auto max-w-3xl">
       <PageHeader title="Settings" description="Update your profile, choose how GrowNext looks and feels, and check which account you are using." />
 
-      {(user.role === "STUDENT" || user.role === "CONTRIBUTOR") && (
+      {user.role === "STUDENT" && (
         <section className="mb-6">
           <h2 className="font-display text-lg font-semibold text-slate-900">Your profile</h2>
           <p className="mb-4 mt-1 text-sm text-slate-500">Update your details, resume and skills here. They appear on the Profile page.</p>

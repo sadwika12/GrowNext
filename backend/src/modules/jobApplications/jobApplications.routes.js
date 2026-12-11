@@ -6,7 +6,7 @@ import * as controller from "./jobApplications.controller.js";
 import { applySchema, jobApplicationIdSchema } from "./jobApplications.schemas.js";
 
 const router = Router();
-router.use(authenticate, authorize("STUDENT", "CONTRIBUTOR"));
+router.use(authenticate, authorize("STUDENT"));
 
 router.get("/", controller.listMine);
 router.post("/", validate(applySchema), controller.apply);

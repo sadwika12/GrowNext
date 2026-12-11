@@ -16,7 +16,6 @@ datasource db {
 
 enum Role {
   STUDENT
-  CONTRIBUTOR
   EMPLOYER
   ADMIN
 }

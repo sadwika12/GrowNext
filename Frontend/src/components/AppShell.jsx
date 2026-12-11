@@ -323,7 +323,7 @@ export default function AppShell() {
   const navigate = useNavigate();
   const location = useLocation();
   const { user } = useAuth();
-  const isStudent = user.role === "STUDENT" || user.role === "CONTRIBUTOR";
+  const isStudent = user.role === "STUDENT";
 
   useEffect(() => setMenuOpen(false), [location.pathname]);
 
@@ -359,7 +359,7 @@ export default function AppShell() {
           {isStudent ? (
             <SearchBox inputRef={searchRef} />
           ) : (
-            <p className="text-lg font-bold text-slate-600">{user.role === "EMPLOYER" ? user.companyName ?? "Employer area" : "Admin area"}</p>
+            <p className="text-sm font-medium text-slate-600">{user.role === "EMPLOYER" ? user.companyName ?? "Employer area" : "Admin area"}</p>
           )}
         </div>
         <div className="flex items-center gap-1">
