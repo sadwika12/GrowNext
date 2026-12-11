@@ -287,3 +287,11 @@ a.card-shadow:hover, .hover-lift:hover {
   --color-navy-900: #142354;
   --color-navy-950: #0d173a;
 }
+
+/* "Reduce motion" in Settings: same rules as the device-level preference. */
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+  transition-duration: 0.01ms !important;
+}

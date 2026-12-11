@@ -1,10 +1,16 @@
-import { Check, LogOut, Monitor, Moon, Sun } from "lucide-react";
+import { Check, LogOut, Monitor, Moon, Sun, Type } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import PageHeader from "../components/PageHeader.jsx";
 import Button from "../components/ui/Button.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useTheme } from "../context/ThemeContext.jsx";
 import { ROLE_LABELS, initials } from "../lib/format.js";
+
+const SIZES = [
+  { value: "small", label: "Small", sample: "text-sm" },
+  { value: "default", label: "Default", sample: "text-base" },
+  { value: "large", label: "Large", sample: "text-xl" },
+];
 
 const MODES = [
   { value: "light", label: "Light", text: "Bright and clean", icon: Sun, swatch: "bg-gradient-to-br from-white to-slate-200" },
@@ -14,16 +20,16 @@ const MODES = [
 
 export default function Settings() {
   const { user, logout } = useAuth();
-  const { mode, setMode } = useTheme();
+  const { mode, setMode, textSize, setTextSize, reduceMotion, setReduceMotion } = useTheme();
   const navigate = useNavigate();
 
   return (
     <div className="mx-auto max-w-3xl">
-      <PageHeader title="Settings" description="Choose how OpportunityHub looks and check which account you are using." />
+      <PageHeader title="Settings" description="Choose how OpportunityHub looks and feels, and check which account you are using." />
 
       <section className="card-shadow border bg-white p-6">
         <h2 className="font-display text-lg font-semibold text-slate-900">Appearance</h2>
-        <p className="mt-1 text-sm text-slate-500">The choice is saved in this browser.</p>
+        <p className="mt-1 text-sm text-slate-500">These settings are saved in this browser.</p>
         <div className="mt-5 grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label="Colour mode">
           {MODES.map(({ value, label, text, icon: Icon, swatch }) => {
             const active = mode === value;
@@ -37,6 +43,37 @@ export default function Settings() {
               </button>
             );
           })}
+        </div>
+      </section>
+
+      <section className="card-shadow mt-6 border bg-white p-6">
+        <h2 className="font-display text-lg font-semibold text-slate-900">Text size</h2>
+        <p className="mt-1 text-sm text-slate-500">Makes text and spacing across the whole app larger or smaller.</p>
+        <div className="mt-5 grid grid-cols-3 gap-3" role="radiogroup" aria-label="Text size">
+          {SIZES.map(({ value, label, sample }) => {
+            const active = textSize === value;
+            return (
+              <button key={value} role="radio" aria-checked={active} onClick={() => setTextSize(value)}
+                className={`rounded-lg border px-3 py-4 text-center transition ${active ? "border-navy-600 ring-2 ring-navy-600/25" : "border-slate-200 hover:border-slate-300"}`}>
+                <Type className={`mx-auto ${sample === "text-sm" ? "h-4 w-4" : sample === "text-base" ? "h-5 w-5" : "h-6 w-6"} text-navy-700`} />
+                <span className="mt-2 block text-sm font-semibold text-slate-900">{label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="card-shadow mt-6 border bg-white p-6">
+        <h2 className="font-display text-lg font-semibold text-slate-900">Motion</h2>
+        <div className="mt-4 flex items-center justify-between gap-4">
+          <div>
+            <p className="text-sm font-medium text-slate-900">Reduce motion</p>
+            <p className="text-sm text-slate-500">Turns off animations and sliding effects.</p>
+          </div>
+          <button role="switch" aria-checked={reduceMotion} aria-label="Reduce motion" onClick={() => setReduceMotion(!reduceMotion)}
+            className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${reduceMotion ? "bg-navy-700" : "bg-slate-300"}`}>
+            <span className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${reduceMotion ? "translate-x-5" : ""}`} />
+          </button>
         </div>
       </section>
 
