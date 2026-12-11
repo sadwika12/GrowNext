@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { skillNameList } from "../../utils/common.schemas.js";
+import { resumeRef, skillNameList } from "../../utils/common.schemas.js";
 
 const optionalText = (max) => z.string().trim().max(max).nullable().optional();
 
@@ -11,6 +11,7 @@ export const updateProfileSchema = z.object({
       branch: optionalText(150),
       graduationYear: z.number().int().min(2000).max(2100).nullable().optional(),
       bio: optionalText(500),
+      resumeUrl: resumeRef.nullable().optional(),
     })
     .refine((body) => Object.keys(body).length > 0, "Send at least one field to update"),
 });

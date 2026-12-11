@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { getErrorMessage, getFieldErrors } from "../api/client.js";
 import { getProfile, setSkills, updateProfile } from "../api/profile.js";
 import PageHeader from "../components/PageHeader.jsx";
+import ResumeField from "../components/ResumeField.jsx";
 import SkillInput from "../components/SkillInput.jsx";
 import Button from "../components/ui/Button.jsx";
 import { ErrorNotice } from "../components/ui/EmptyState.jsx";
@@ -51,6 +52,7 @@ function DetailsForm({ initial, initialName }) {
     branch: initial.branch ?? "",
     graduationYear: initial.graduationYear ?? "",
     bio: initial.bio ?? "",
+    resumeUrl: initial.resumeUrl ?? "",
   });
   const [fieldErrors, setFieldErrors] = useState({});
   const [saving, setSaving] = useState(false);
@@ -69,6 +71,7 @@ function DetailsForm({ initial, initialName }) {
         branch: form.branch.trim() || null,
         graduationYear: form.graduationYear ? Number(form.graduationYear) : null,
         bio: form.bio.trim() || null,
+        resumeUrl: form.resumeUrl.trim() || null,
       });
       toast.success("Profile saved.");
     } catch (error) {
@@ -90,6 +93,9 @@ function DetailsForm({ initial, initialName }) {
       </div>
       <Field label="Short bio" htmlFor="bio" error={fieldErrors.bio} hint={`${form.bio.length}/500`}>
         <Textarea id="bio" name="bio" value={form.bio} onChange={handleChange} maxLength={500} rows={4} />
+      </Field>
+      <Field label="Resume" error={fieldErrors.resumeUrl}>
+        <ResumeField value={form.resumeUrl} onChange={(resumeUrl) => setForm((current) => ({ ...current, resumeUrl }))} />
       </Field>
       <div className="flex justify-end"><Button type="submit" loading={saving}>Save profile</Button></div>
       <p className="hidden">{user.id}</p>

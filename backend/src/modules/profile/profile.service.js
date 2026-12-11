@@ -4,14 +4,14 @@ import { skillLinks } from "../opportunities/opportunities.shape.js";
 
 const profileSelect = {
   ...publicUserSelect,
-  profile: { select: { college: true, branch: true, graduationYear: true, bio: true } },
+  profile: { select: { college: true, branch: true, graduationYear: true, bio: true, resumeUrl: true } },
   skills: { select: { skill: { select: { name: true } } } },
 };
 
 function toApiShape({ profile, skills, ...user }) {
   return {
     user,
-    profile: profile ?? { college: null, branch: null, graduationYear: null, bio: null },
+    profile: profile ?? { college: null, branch: null, graduationYear: null, bio: null, resumeUrl: null },
     skills: skills.map((link) => link.skill.name).sort(),
   };
 }

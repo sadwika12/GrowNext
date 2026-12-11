@@ -10,8 +10,7 @@ export default function AuthLayout({ heading, text, children }) {
       <aside className="relative hidden flex-col justify-between overflow-hidden bg-navy-900 p-10 text-white lg:flex">
         <div className="bg-grid absolute inset-0 opacity-[0.06]" />
         <div className="relative">
-          <Logo light />
-          <h2 className="mt-14 max-w-md font-display text-[34px] font-semibold leading-tight tracking-tight">{heading}</h2>
+          <h2 className="mt-10 max-w-md font-display text-[34px] font-semibold leading-tight tracking-tight">{heading}</h2>
           <p className="mt-3 max-w-md leading-relaxed text-navy-100">{text}</p>
         </div>
         <div className="relative mb-6 mt-4">
@@ -24,7 +23,7 @@ export default function AuthLayout({ heading, text, children }) {
           <Link to="/" className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-900">
             <ArrowLeft className="h-4 w-4" /> Back to home
           </Link>
-          <div className="lg:hidden"><Logo /></div>
+          <Logo />
         </div>
         <div className="mx-auto flex w-full max-w-[380px] flex-1 flex-col justify-center py-10">{children}</div>
       </main>

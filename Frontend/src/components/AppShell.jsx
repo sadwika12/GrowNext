@@ -69,9 +69,7 @@ function SidebarContent() {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="px-5 pb-4 pt-6"><Logo light to={homePath(user)} /></div>
-      <br />
-       
+      <div className="flex h-[72px] shrink-0 items-center border-b border-slate-200 bg-white px-5"><Logo to={homePath(user)} /></div>
       <nav className="flex-1 space-y-7 overflow-y-auto px-3 pb-6 pt-3">
         {groups.map((group, index) => (
           <div key={group.title ?? index}>
@@ -361,7 +359,7 @@ export default function AppShell() {
           {isStudent ? (
             <SearchBox inputRef={searchRef} />
           ) : (
-            <p className="text-lg font-bold text-slate-900">{user.role === "EMPLOYER" ? user.companyName ?? "Employer area" : "Admin area"}</p>
+            <p className="text-lg font-bold text-slate-600">{user.role === "EMPLOYER" ? user.companyName ?? "Employer area" : "Admin area"}</p>
           )}
         </div>
         <div className="flex items-center gap-1">
