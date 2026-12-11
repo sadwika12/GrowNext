@@ -64,6 +64,6 @@ export function GuestOnly() {
   const { user, loading } = useAuth();
   const location = useLocation();
   if (loading) return <FullPageSpinner />;
-  if (user) return <Navigate to={user.role === "STUDENT" || user.role === "CONTRIBUTOR" ? location.state?.from ?? homePath(user) : homePath(user)} replace />;
+  if (user) return <Navigate to={user.role === "STUDENT" ? location.state?.from ?? homePath(user) : homePath(user)} replace />;
   return <Outlet />;
 }

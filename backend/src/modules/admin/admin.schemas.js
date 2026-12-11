@@ -14,12 +14,12 @@ export const adminOpportunitiesSchema = z.object({
 export const listUsersSchema = z.object({
   query: z.object({
     ...paginationFields,
-    role: z.enum(["STUDENT", "CONTRIBUTOR", "EMPLOYER", "ADMIN"]).optional(),
+    role: z.enum(["STUDENT", "EMPLOYER", "ADMIN"]).optional(),
     q: z.string().trim().max(100).optional(), // matches name or email
   }),
 });
 
 export const changeRoleSchema = z.object({
   params: idParam().shape.params,
-  body: z.object({ role: z.enum(["STUDENT", "CONTRIBUTOR", "EMPLOYER", "ADMIN"]) }),
+  body: z.object({ role: z.enum(["STUDENT", "EMPLOYER", "ADMIN"]) }),
 });
