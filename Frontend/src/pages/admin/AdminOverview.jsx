@@ -97,14 +97,17 @@ export default function AdminOverview() {
 
           <section className="card-shadow border bg-white p-5">
             <h2 className="font-display text-base font-semibold text-slate-900">Published by type</h2>
-            <ul className="mt-3 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-4 divide-y divide-slate-100">
               {TYPES.map((type) => {
                 const Icon = TYPE_META[type].icon;
+                const count = stats ? stats.publishedByType[type] ?? 0 : 0;
+                const total = stats ? Object.values(stats.publishedByType).reduce((sum, n) => sum + n, 0) || 1 : 1;
                 return (
-                  <li key={type} className="flex items-center gap-3 py-2.5 text-sm">
-                    <span className={`flex h-8 w-8 items-center justify-center rounded-md ${TYPE_META[type].tile}`}><Icon className="h-4 w-4" /></span>
-                    <span className="flex-1 text-slate-700">{TYPE_META[type].plural}</span>
-                    <span className="font-semibold text-slate-900">{stats ? stats.publishedByType[type] ?? 0 : "–"}</span>
+                  <li key={type} className="flex items-center gap-4 py-3 text-sm">
+                    <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${TYPE_META[type].tile}`}><Icon className="h-[18px] w-[18px]" /></span>
+                    <span className="w-32 shrink-0 font-medium text-slate-800">{TYPE_META[type].plural}</span>
+                    <span className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100"><span className="block h-full rounded-full bg-navy-600 transition-all duration-700" style={{ width: `${(count / total) * 100}%` }} /></span>
+                    <span className="w-8 shrink-0 text-right font-semibold text-slate-900">{stats ? count : "–"}</span>
                   </li>
                 );
               })}

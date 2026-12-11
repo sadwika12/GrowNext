@@ -92,18 +92,31 @@ export default function Dashboard() {
               <h2 className="flex items-center gap-2 font-display text-base font-semibold text-slate-900"><CalendarDays className="h-[18px] w-[18px] text-navy-700" /> Upcoming deadlines</h2>
               <Link to="/opportunities?sort=deadline" className="text-sm font-medium text-navy-700 hover:underline">View all</Link>
             </div>
-            <ul className="mt-3 grid gap-x-8 gap-y-1 sm:grid-cols-2">
-              {!data && [1, 2, 3].map((n) => <li key={n}><Skeleton className="h-9 w-full" /></li>)}
-              {data && data.closing.length === 0 && <li className="py-3 text-sm text-slate-500">Nothing closing soon.</li>}
-              {data?.closing.slice(0, 4).map((item) => (
-                <li key={item.id}>
-                  <Link to={`/opportunities/${item.id}`} className="flex items-center gap-3 rounded-md px-2 py-2 text-sm transition hover:bg-slate-50">
-                    <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${TYPE_META[item.type].edge.replace("border-l-", "bg-")}`} />
-                    <span className="min-w-0 flex-1 truncate font-medium text-slate-800">{item.title}</span>
-                    <span className="shrink-0 text-[13px] text-slate-500">{formatDate(item.deadline)}</span>
-                  </Link>
-                </li>
-              ))}
+            <ul className="mt-4 divide-y divide-slate-100">
+              {!data && [1, 2, 3].map((n) => <li key={n} className="py-3"><Skeleton className="h-12 w-full" /></li>)}
+              {data && data.closing.length === 0 && <li className="py-6 text-sm text-slate-500">Nothing closing soon.</li>}
+              {data?.closing.slice(0, 5).map((item) => {
+                const when = new Date(item.deadline);
+                const meta = TYPE_META[item.type];
+                return (
+                  <li key={item.id}>
+                    <Link to={`/opportunities/${item.id}`} className="-mx-3 flex items-center gap-4 rounded-lg px-3 py-3 transition hover:bg-slate-50">
+                      <span className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-lg border border-slate-200 bg-slate-50">
+                        <span className="font-display text-xl font-semibold leading-none text-slate-900">{when.getDate()}</span>
+                        <span className="mt-1 text-[11px] font-medium text-slate-500">{when.toLocaleDateString("en-GB", { month: "short" })}</span>
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate font-semibold text-slate-900">{item.title}</span>
+                        <span className="mt-0.5 flex items-center gap-2 text-[13px] text-slate-500">
+                          <span className={`h-2 w-2 shrink-0 rounded-full ${meta.edge.replace("border-l-", "bg-")}`} />
+                          <span className="truncate">{meta.label} at {item.organization}</span>
+                        </span>
+                      </span>
+                      <span className="shrink-0"><DeadlineSticker deadline={item.deadline} /></span>
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </section>
 

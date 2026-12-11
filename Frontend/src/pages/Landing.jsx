@@ -73,7 +73,7 @@ export default function Landing() {
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-ground/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
           <Logo />
-          <nav className="hidden items-center gap-8 text-sm font-medium text-slate-700 md:flex">
+          <nav className="hidden items-center gap-8 text-lg font-medium text-slate-700 md:flex">
             {navLinks.map(([label, to]) => (
               <Link key={to} to={to} className="hover:text-navy-700">{label}</Link>
             ))}
@@ -83,8 +83,8 @@ export default function Landing() {
               <Button to="/dashboard" size="sm">Go to dashboard</Button>
             ) : (
               <>
-                <Button to="/login" variant="secondary" size="sm">Log in</Button>
-                <Button to="/register" size="sm">Sign up</Button>
+                <Button to="/login" variant="secondary" size="lg">Log in</Button>
+                <Button to="/register" size="lg">Sign up</Button>
               </>
             )}
           </div>
