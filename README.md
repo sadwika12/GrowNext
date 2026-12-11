@@ -45,26 +45,6 @@ The goal is simple: **Make opportunities easier to find and help students take t
 | Validation | Zod |
 | Deployment | Vercel, Render, Neon |
 
-## 📁 Project Structure
-
-```text
-GrowNext/
-├── backend/
-│   ├── prisma/
-│   └── src/
-│       ├── config/
-│       ├── middleware/
-│       └── modules/
-├── frontend/
-│   └── src/
-│       ├── api/
-│       ├── components/
-│       ├── context/
-│       └── pages/
-├── DEPLOYMENT.md
-├── DEVELOPMENT_GUIDE.md
-└── API_TESTING_GUIDE.md
-```
 
 ## 🚀 Getting Started
 
@@ -112,7 +92,6 @@ Open `http://localhost:5173` to access the application.
 - **Backend:** Render
 - **Database:** Neon PostgreSQL
 
-Refer to [DEPLOYMENT.md](DEPLOYMENT.md) for deployment instructions.
 
 ## 🔮 Future Improvements
 
@@ -124,9 +103,8 @@ Refer to [DEPLOYMENT.md](DEPLOYMENT.md) for deployment instructions.
 
 ## 👩‍💻 Author
 
-**Yagna Bollineni**  
+**Sadwika Bollineni**  
 B.Tech Computer Science and Engineering  
-RGUKT Nuzvid
 
 ---
 
