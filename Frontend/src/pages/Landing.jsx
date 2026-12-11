@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import HeroScene from "../components/HeroScene.jsx";
 import Logo from "../components/Logo.jsx";
+import SiteFooter from "../components/SiteFooter.jsx";
 import OpportunityCard from "../components/OpportunityCard.jsx";
 import TiltCard from "../components/TiltCard.jsx";
 import Button from "../components/ui/Button.jsx";
@@ -80,7 +81,7 @@ export default function Landing() {
           </nav>
           <div className="flex items-center gap-2">
             {user ? (
-              <Button to="/dashboard" size="sm">Go to dashboard</Button>
+              <Button to="/dashboard" size="lg">Go to dashboard</Button>
             ) : (
               <>
                 <Button to="/login" variant="secondary" size="lg">Log in</Button>
@@ -133,13 +134,13 @@ export default function Landing() {
 
       {/* ---------------------------------------------------------------- Strip */}
       <section className="border-y border-slate-200 bg-white">
-        <ul className="mx-auto grid max-w-6xl gap-x-6 gap-y-5 px-5 py-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mx-auto grid max-w-6xl gap-5 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
           {STRIP.map(([Icon, title, text]) => (
-            <li key={title} className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-navy-50 text-navy-700"><Icon className="h-5 w-5" /></span>
-              <span className="text-sm leading-snug">
-                <span className="block font-semibold text-slate-900">{title}</span>
-                <span className="text-slate-600">{text}</span>
+            <li key={title} className="card-shadow flex flex-col items-start gap-4 border bg-slate-50/60 p-7 transition hover:-translate-y-0.5">
+              <span className="flex h-16 w-16 items-center justify-center rounded-xl bg-navy-100 text-navy-700"><Icon className="h-8 w-8" /></span>
+              <span>
+                <span className="block font-display text-xl font-semibold leading-snug text-slate-900">{title}</span>
+                <span className="mt-1.5 block text-base leading-relaxed text-slate-600">{text}</span>
               </span>
             </li>
           ))}
@@ -242,16 +243,21 @@ export default function Landing() {
         </div>
       </section>
 
-      <footer className="border-t border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-          <Logo />
-          <p>A student project. The listings on this page are made-up samples.</p>
-          <div className="flex gap-5">
-            <Link to="/login" className="hover:text-slate-900">Log in</Link>
-            <Link to="/register" className="hover:text-slate-900">Create account</Link>
+      {/* ---------------------------------------------------------------- Footer banner */}
+      <section className="px-5 pb-20 pt-6">
+        <div className="keep-light mx-auto flex max-w-6xl flex-col items-start gap-8 rounded-2xl bg-gradient-to-br from-navy-700 to-navy-500 px-8 py-12 shadow-xl sm:px-14 sm:py-14 md:flex-row md:items-center md:justify-between">
+          <div className="max-w-xl">
+            <h2 className="font-display text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl">Your next opportunity is already listed.</h2>
+            <p className="mt-3 text-lg leading-relaxed text-navy-50">Create a free account, add your skills and see which internships, jobs and hackathons fit you best.</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Button to="/register" size="lg" variant="inverse">Create free account</Button>
+            <Button to="/login" size="lg" variant="ghost" className="border border-white/40 text-white hover:bg-white/10">Log in</Button>
           </div>
         </div>
-      </footer>
+      </section>
+
+      <SiteFooter />
     </div>
   );
 }

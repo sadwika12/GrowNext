@@ -17,6 +17,7 @@ import profileRoutes from "./modules/profile/profile.routes.js";
 import reportRoutes from "./modules/reports/reports.routes.js";
 import savedRoutes from "./modules/saved/saved.routes.js";
 import skillRoutes from "./modules/skills/skills.routes.js";
+import uploadRoutes from "./modules/uploads/uploads.routes.js";
 import submissionRoutes from "./modules/submissions/submissions.routes.js";
 
 const app = express();
@@ -43,6 +44,7 @@ app.use("/api/reports", reportRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/employer", employerRoutes);
 app.use("/api/job-applications", jobApplicationRoutes);
+app.use("/api/uploads", uploadRoutes);
 app.use("/api/admin", adminRoutes);
 
 // These two must stay last.

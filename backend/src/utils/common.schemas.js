@@ -20,3 +20,10 @@ export const futureDate = z.coerce.date().refine((date) => date > new Date(), "D
 
 // Query strings only contain text, so "true"/"false" must be converted by hand.
 export const booleanFromQuery = z.enum(["true", "false"]).transform((value) => value === "true");
+
+// A resume is either a normal https link or a file this server stored (see modules/uploads).
+export const UPLOADED_RESUME_PATH = /^\/api\/uploads\/resumes\/[a-f0-9]{32}\.(pdf|docx)$/;
+export const resumeRef = z.union([
+  z.url({ protocol: /^https?$/, error: "Enter a full link, starting with https://" }).max(500),
+  z.string().regex(UPLOADED_RESUME_PATH, "Upload a PDF or DOCX file, or enter a link"),
+]);

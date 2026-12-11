@@ -1,10 +1,9 @@
 import { ArrowLeft, Building2, CalendarDays, CheckCircle2, ExternalLink, Flag, KanbanSquare, MapPin, Wifi } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getErrorMessage, getFieldErrors } from "../api/client.js";
 import { createApplication } from "../api/applications.js";
 import { getOpportunity, reportOpportunity } from "../api/opportunities.js";
-import { getProfile } from "../api/profile.js";
 import DeadlineRing from "../components/DeadlineRing.jsx";
 import SaveButton from "../components/SaveButton.jsx";
 import { Badge, TypeBadge } from "../components/ui/Badge.jsx";
@@ -13,6 +12,8 @@ import EmptyState, { ErrorNotice } from "../components/ui/EmptyState.jsx";
 import { Field, Input, Select, Textarea } from "../components/ui/Field.jsx";
 import Modal from "../components/ui/Modal.jsx";
 import { Skeleton } from "../components/ui/Skeleton.jsx";
+import { getProfile } from "../api/profile.js";
+import ResumeField from "../components/ResumeField.jsx";
 import { applyToJob } from "../api/jobApplications.js";
 import { useToast } from "../context/ToastContext.jsx";
 import { useFetch } from "../hooks/useFetch.js";
@@ -232,6 +233,12 @@ function ApplyModal({ open, onClose, opportunity, onApplied }) {
   const [sending, setSending] = useState(false);
   const [formError, setFormError] = useState("");
 
+  // Start from the resume saved on the profile, if there is one.
+  useEffect(() => {
+    if (!open) return;
+    getProfile().then(({ profile }) => setResumeUrl((current) => current || profile.resumeUrl || "")).catch(() => {});
+  }, [open]);
+
   async function handleSend() {
     setSending(true);
     setErrors({});
@@ -259,8 +266,8 @@ function ApplyModal({ open, onClose, opportunity, onApplied }) {
         <Field label="Why are you a good fit?" htmlFor="coverNote" error={errors.coverNote} hint="Two or three sentences about your skills or projects is enough.">
           <Textarea id="coverNote" value={coverNote} onChange={(event) => setCoverNote(event.target.value)} rows={6} maxLength={2000} placeholder="I have built..." />
         </Field>
-        <Field label="Link to your resume (optional)" htmlFor="resumeUrl" error={errors.resumeUrl} hint="A Google Drive, GitHub or portfolio link works.">
-          <Input id="resumeUrl" type="url" value={resumeUrl} onChange={(event) => setResumeUrl(event.target.value)} placeholder="https://" />
+        <Field label="Resume (optional)">
+          <ResumeField value={resumeUrl} onChange={setResumeUrl} error={errors.resumeUrl} />
         </Field>
         <p className="text-[13px] text-slate-500">The employer also sees your name, email, college and skills from your profile.</p>
       </div>

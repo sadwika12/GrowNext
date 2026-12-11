@@ -1,4 +1,4 @@
-// OpportunityHub database schema.
+// GrowNext database schema.
 // Every model below exists in the database, but only User, StudentProfile,
 // Skill, OpportunitySkill, Opportunity and OpportunitySource are read/written
 // by the code in this starter. The rest are ready for you to build on.
@@ -64,7 +64,7 @@ enum NotificationType {
   SYSTEM
 }
 
-// Status of an application made through OpportunityHub itself (set by the employer).
+// Status of an application made through GrowNext itself (set by the employer).
 enum JobApplicationStatus {
   SUBMITTED
   UNDER_REVIEW
@@ -109,6 +109,8 @@ model StudentProfile {
   branch         String?
   graduationYear Int?
   bio            String?
+  // Either a https link or the path of a file uploaded through /api/uploads/resume.
+  resumeUrl      String?
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
@@ -149,7 +151,7 @@ model Opportunity {
   isRemote     Boolean           @default(false)
   applyUrl     String?
   salary       String?
-  // true for jobs posted by an employer: students apply through OpportunityHub itself.
+  // true for jobs posted by an employer: students apply through GrowNext itself.
   acceptsApplications Boolean @default(false)
   deadline     DateTime?
   status       OpportunityStatus @default(DRAFT)
@@ -293,7 +295,7 @@ model Report {
 }
 
 
-// An application submitted through OpportunityHub to an employer's listing.
+// An application submitted through GrowNext to an employer's listing.
 // Different from `Application`, which is a student's private tracker entry.
 model JobApplication {
   id            Int                  @id @default(autoincrement())
