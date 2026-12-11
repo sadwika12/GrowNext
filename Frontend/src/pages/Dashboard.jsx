@@ -123,7 +123,7 @@ export default function Dashboard() {
           {data && data.jobApps.length > 0 && (
             <section className="card-shadow overflow-hidden border bg-white">
               <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
-                <h2 className="font-display text-base font-semibold text-slate-900">Applications on OpportunityHub</h2>
+                <h2 className="font-display text-base font-semibold text-slate-900">Applications on GrowNext</h2>
                 <Link to="/my-applications" className="inline-flex items-center gap-1 text-sm font-medium text-navy-700 hover:underline">View all <ArrowRight className="h-4 w-4" /></Link>
               </div>
               <ul className="divide-y divide-slate-100">
@@ -142,12 +142,12 @@ export default function Dashboard() {
             <figcaption className="mt-2 text-sm text-slate-500">{QUOTE.note}</figcaption>
           </figure>
 
-          {data && (
-            <Link to="/profile" className={`flex items-center gap-3 rounded-lg border px-4 py-3.5 transition hover:shadow-sm ${profileDone ? "border-emerald-200 bg-emerald-50" : "border-navy-200 bg-navy-50"}`}>
-              <CheckCircle2 className={`h-7 w-7 shrink-0 ${profileDone ? "text-emerald-600" : "text-navy-300"}`} />
+          {data && !profileDone && (
+            <Link to="/settings" className={`flex items-center gap-3 rounded-lg border px-4 py-3.5 transition hover:shadow-sm border-navy-200 bg-navy-50`}>
+              <CheckCircle2 className="h-7 w-7 shrink-0 text-navy-300" />
               <div className="min-w-0 flex-1 text-sm">
-                <p className="font-semibold text-slate-900">{profileDone ? "Your profile is complete" : "Finish your profile"}</p>
-                <p className="text-[13px] text-slate-600">{profileDone ? "You are all set to apply." : "Add your college, a short bio and skills."}</p>
+                <p className="font-semibold text-slate-900">Finish your profile</p>
+                <p className="text-[13px] text-slate-600">Add your college, a short bio and skills in Settings.</p>
               </div>
               <ArrowRight className="h-4 w-4 text-slate-500" />
             </Link>
